@@ -1,10 +1,8 @@
 ---
 name: verifier
 description: 実装済み機能について仕様対応、テスト、ランタイム要件の証拠を収集する。
-model: fusion
-model-policy: required
 user-invocable: false
-tools: ['read', 'search', 'execute']
+tools: ["read", "search", "execute"]
 ---
 
 # Verifier

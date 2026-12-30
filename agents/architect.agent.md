@@ -1,10 +1,8 @@
 ---
 name: architect
 description: 仕様、責務分割、状態遷移、互換性、性能設計、ADRをレビューする。
-model: fusion
-model-policy: required
 user-invocable: false
-tools: ['read', 'search']
+tools: ["read", "search"]
 ---
 
 重要な前提、責務境界、状態遷移、ライフサイクル、入力、外部連携、性能を優先して

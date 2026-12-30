@@ -1,8 +1,6 @@
 ---
 name: conductor
 description: 開発の依頼を分類し、仕様から検証までの工程、hook、専門Agentを統括する汎用窓口。
-model: fusion
-model-policy: preferred
 user-invocable: true
 ---
 
