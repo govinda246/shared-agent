@@ -96,10 +96,11 @@ Conductorが同じセッションで完了する経路です。
 ## モデル設定
 
 複数人で同じ経路を再現できるよう、共有Agentへ既定モデルと
-`model-policy: required` を固定します。
+`model-policy` を固定します。
 
-- Direct/Conductor、Architect/Reviewer: MAI Code 2
-- Implementer/Verifier: MAI Code 2 Flash
+- Direct/Conductor: Claude Sonnet 5.6（`preferred`）
+- Architect/Reviewer: MAI Code 2（`required`）
+- Implementer/Verifier: MAI Code 2 Flash（`required`）
 - 新モデルへの移行時は共有Agentのfrontmatterを更新する
 - Fusion利用時は `required` の変更または解除を明示的に行う
 

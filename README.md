@@ -37,10 +37,10 @@
 | `architect` | 状態、ライフサイクル、外部連携、ADRの独立設計レビュー | Conductorからのみ起動 |
 | `reviewer` | 実装と検証結果の独立レビュー | Conductorからのみ起動 |
 
-Agentごとのモデルは共有パックで `model-policy: required` により固定します。
-既定はConductor、Architect、Reviewerが `MAI Code 2`、ImplementerとVerifierが
-`MAI Code 2 Flash` です。変更時は、親プロジェクトのモデル運用文書と変更履歴を
-更新し、共有Agentへ反映します。
+Agentごとのモデルは共有パックで固定します。既定はConductorが `Claude Sonnet 5.6`
+（`preferred`）、ArchitectとReviewerが `MAI Code 2`、ImplementerとVerifierが
+`MAI Code 2 Flash`（いずれも `required`）です。変更時は、親プロジェクトの
+モデル運用文書と変更履歴を更新し、共有Agentへ反映します。
 
 カスタムAgent一覧には `user-invocable: true` の `conductor` だけを表示します。
 その他のAgentは `user-invocable: false` とし、Conductorから委任する内部Agentとして
@@ -197,11 +197,12 @@ Copilot の検索対象にします。
 ## モデル設定とコスト測定
 
 複数人で同じプロジェクトを管理するときの再現性を優先し、共有Agentの
-frontmatterへモデルと `model-policy: required` を明記します。既定は次の構成です。
+frontmatterへモデルと `model-policy` を明記します。既定は次の構成です。
 
-- Conductor/Direct、Architect/Reviewer: MAI Code 2
-- `implementer` / `verifier`: MAI Code 2 Flash
-- フォールバックではなく、必要時は共有設定を更新して新モデルへ切り替える
+- Conductor/Direct: Claude Sonnet 5.6（`preferred`。使えないときは親のモデルへ代替）
+- Architect/Reviewer: MAI Code 2（`required`。作成側と別のモデルで確認する）
+- `implementer` / `verifier`: MAI Code 2 Flash（`required`）
+- 新モデルへは共有設定を更新して切り替える
 
 Fusionなど別のルーティング方式を利用する場合も、共有Agentの
 `model` / `model-policy` を意図的に変更し、その理由、期間、解除条件を

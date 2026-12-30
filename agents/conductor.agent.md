@@ -1,8 +1,8 @@
 ---
 name: conductor
 description: 開発の依頼を分類し、仕様から検証までの工程、hook、専門Agentを統括する汎用窓口。
-model: MAI Code 2
-model-policy: required
+model: Claude Sonnet 5.6
+model-policy: preferred
 user-invocable: true
 ---
 
