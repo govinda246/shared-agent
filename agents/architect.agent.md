@@ -1,7 +1,7 @@
 ---
 name: architect
 description: 仕様、責務分割、状態遷移、互換性、性能設計、ADRをレビューする。
-model: Claude Sonnet 5.6
+model: fusion
 model-policy: required
 user-invocable: false
 tools: ['read', 'search']

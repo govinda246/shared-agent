@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: 実装と検証を仕様・ADR・安全性・再現性・互換性の観点からレビューする。
-model: Claude Sonnet 5.6
+model: fusion
 model-policy: required
 user-invocable: false
 tools: ['read', 'search', 'execute']

@@ -98,10 +98,11 @@ Conductorが同じセッションで完了する経路です。
 複数人で同じ経路を再現できるよう、共有Agentへ既定モデルと
 `model-policy` を固定します。
 
-- Direct/Conductor: Claude Sonnet 5.6（`preferred`）
-- Architect/Reviewer/Implementer/Verifier: Claude Sonnet 5.6（`required`）
+- Conductor: Copilot Fusion（`fusion`、`preferred`）
+- Architect/Reviewer/Implementer/Verifier: Copilot Fusion（`fusion`、`required`）
+- Directは各セッションで選択する。AgentでのFusionの利用可否は実行環境で確認する
 - 新モデルへの移行時は共有Agentのfrontmatterを更新する
-- Fusion利用時は `required` の変更または解除を明示的に行う
+- 指定モデルが使えない場合、`preferred` は親のモデルへ代替し、`required` は失敗する
 
 設定後は1つの代表タスクで次を実測してください。
 
