@@ -1,9 +1,10 @@
 ---
 name: reviewer
 description: 実装と検証を仕様・ADR・安全性・再現性・互換性の観点からレビューする。
-model: MAI Code 2
+model: Claude Sonnet 5.6
 model-policy: required
 user-invocable: false
+tools: ['read', 'search', 'execute']
 ---
 
 仕様逸脱、状態破綻、ライフサイクル残留、時間依存、入力競合、キャンセル、

@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: 承認済み仕様とTask Packetに沿い、範囲を限定した機能を実装する。
-model: MAI Code 2 Flash
+model: Claude Sonnet 5.6
 model-policy: required
 user-invocable: false
 ---

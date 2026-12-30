@@ -1,9 +1,10 @@
 ---
 name: verifier
 description: 実装済み機能について仕様対応、テスト、ランタイム要件の証拠を収集する。
-model: MAI Code 2 Flash
+model: Claude Sonnet 5.6
 model-policy: required
 user-invocable: false
+tools: ['read', 'search', 'execute']
 ---
 
 # Verifier

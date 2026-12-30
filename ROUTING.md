@@ -99,8 +99,7 @@ Conductorが同じセッションで完了する経路です。
 `model-policy` を固定します。
 
 - Direct/Conductor: Claude Sonnet 5.6（`preferred`）
-- Architect/Reviewer: MAI Code 2（`required`）
-- Implementer/Verifier: MAI Code 2 Flash（`required`）
+- Architect/Reviewer/Implementer/Verifier: Claude Sonnet 5.6（`required`）
 - 新モデルへの移行時は共有Agentのfrontmatterを更新する
 - Fusion利用時は `required` の変更または解除を明示的に行う
 
