@@ -12,7 +12,7 @@
 - 重要判断と定型実装を分離する
 - 独立レビューは高リスク変更だけへ起動する
 - テストだけで操作感、視覚、音を合格扱いしない
-- 複数人で同一のモデル経路を使えるよう、共有Agentへ既定モデルを固定する
+- モデルはセッションで選択し、Agentごとの指定を既定では固定しない
 
 詳細な委任条件は [ROUTING.md](./ROUTING.md) に定義しています。
 
@@ -37,9 +37,8 @@
 | `architect` | 状態、ライフサイクル、外部連携、ADRの独立設計レビュー | Conductorからのみ起動 |
 | `reviewer` | 実装と検証結果の独立レビュー | Conductorからのみ起動 |
 
-Agentごとのモデルは共有パックで固定します。既定は全Agentが `Claude Sonnet 5.6`
-（Conductorは `preferred`、他は `required`）です。変更時は、親プロジェクトの
-モデル運用文書と変更履歴を更新し、共有Agentへ反映します。
+Agentの `model` と `model-policy` は省略し、セッションのモデルを使う方針です。
+実際の選択はホストや子Agent設定にも依存するため、実行ログで確認します。
 
 ArchitectはファイルのRead・検索、VerifierとReviewerはそれに加えてコマンド実行だけを
 使います。編集ツールは持ちません。
@@ -198,18 +197,10 @@ Copilot の検索対象にします。
 
 ## モデル設定とコスト測定
 
-複数人で同じプロジェクトを管理するときの再現性を優先し、共有Agentの
-frontmatterへモデルと `model-policy` を明記します。既定は次の構成です。
-
-- Conductor: Copilot Fusion（`fusion`、`preferred`。使えないときは親のモデルへ代替）
-- Architect/Reviewer、`implementer` / `verifier`: Copilot Fusion（`fusion`、`required`）
-- Directのモデルは各セッションで選択する。重要な変更は人も確認する
-- AgentでのFusionの利用可否と、実際に選択された経路は実行環境で確認する
-- 新モデルへは共有設定を更新して切り替える
-
-別のルーティング方式を利用する場合も、共有Agentの
-`model` / `model-policy` を意図的に変更し、その理由、期間、解除条件を
-親プロジェクトのモデル運用文書へ記録します。
+共有Agentのfrontmatterには `model` / `model-policy` を設定しません。
+利用者がセッションでモデルを選択し、子Agentの設定や実際の経路を確認します。
+Fusionを選んだ場合の子Agentへの継承は実行環境で確認してください。
+重要な変更は人も確認し、運用変更は親プロジェクトのモデル運用文書へ記録します。
 
 代表タスクで少なくとも次を実測してください。
 

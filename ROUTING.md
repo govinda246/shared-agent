@@ -95,14 +95,9 @@ Conductorが同じセッションで完了する経路です。
 
 ## モデル設定
 
-複数人で同じ経路を再現できるよう、共有Agentへ既定モデルと
-`model-policy` を固定します。
-
-- Conductor: Copilot Fusion（`fusion`、`preferred`）
-- Architect/Reviewer/Implementer/Verifier: Copilot Fusion（`fusion`、`required`）
-- Directは各セッションで選択する。AgentでのFusionの利用可否は実行環境で確認する
-- 新モデルへの移行時は共有Agentのfrontmatterを更新する
-- 指定モデルが使えない場合、`preferred` は親のモデルへ代替し、`required` は失敗する
+共有Agentの `model` と `model-policy` は省略し、セッションのモデルを使う方針です。
+子Agent設定やホスト側の選択が影響することがあるため、Fusionを含めて
+実際の経路を実行ログで確認します。
 
 設定後は1つの代表タスクで次を実測してください。
 
@@ -113,5 +108,5 @@ Conductorが同じセッションで完了する経路です。
 - 完了品質と人手介入量
 
 モデル変更は、理由、対象Agent、適用期間、解除条件、代表タスクの実測結果を
-親プロジェクトのモデル運用文書へ記録します。個人ごとの見えないモデル選択に
-よって、チームの既定経路が変わらないようにします。
+親プロジェクトのモデル運用文書へ記録します。個人設定で経路が変わる可能性を
+踏まえ、チームで必要なモデルを確認します。
